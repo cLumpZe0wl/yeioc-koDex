@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ye:oc koDex v2.0 — Encoder & Decoder</title>
+<title>ye:oc koDex v2.2 — Encoder & Decoder</title>
 <style>
   :root {
     --bg: #0d1117;
@@ -12,8 +12,20 @@
     --text: #e6edf3;
     --muted: #8b949e;
     --accent: #58a6ff;
-    --accent-hover: #79c0ff;
+    --btn-bg: #21262d;
+    --btn-active-text: #0d1117;
     --success: #3fb950;
+  }
+  body.light {
+    --bg: #f6f8fa;
+    --card: #ffffff;
+    --border: #d0d7de;
+    --text: #1f2328;
+    --muted: #656d76;
+    --accent: #0969da;
+    --btn-bg: #f3f4f6;
+    --btn-active-text: #ffffff;
+    --success: #1a7f37;
   }
   * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
   body {
@@ -23,9 +35,17 @@
     padding: 20px 14px 40px;
     display: flex;
     justify-content: center;
+    transition: background 0.2s, color 0.2s;
   }
-  .container { width: 100%; max-width: 720px; }
-  header { text-align: center; margin-bottom: 22px; }
+  .container { width: 100%; max-width: 720px; position: relative; }
+  header { text-align: center; margin-bottom: 22px; padding-top: 8px; }
+  .theme-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
   h1 { margin: 0 0 6px; font-size: 1.8rem; letter-spacing: -0.5px; }
   .subtitle { color: var(--muted); font-size: 0.9rem; }
   .card {
@@ -43,29 +63,29 @@
     justify-content: space-between;
     align-items: center;
   }
-  .tabs { display: flex; gap: 6px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
   button {
-    background: #21262d;
+    background: var(--btn-bg);
     color: var(--text);
     border: 1px solid var(--border);
-    padding: 8px 14px;
+    padding: 8px 12px;
     border-radius: 8px;
     cursor: pointer;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 500;
     transition: 0.15s;
   }
   button:hover { border-color: var(--muted); }
   button.active {
     background: var(--accent);
-    color: #0d1117;
+    color: var(--btn-active-text);
     border-color: var(--accent);
     font-weight: 600;
   }
   textarea {
     width: 100%;
     min-height: 120px;
-    background: #0d1117;
+    background: var(--bg);
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -77,12 +97,15 @@
   textarea:focus { outline: none; border-color: var(--accent); }
   .output-header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     margin: 14px 0 8px;
+    gap: 8px;
   }
+  .output-actions { display: flex; gap: 6px; flex-wrap: wrap; }
   .label { font-size: 0.85rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-  .copy-btn.copied { border-color: var(--success); color: var(--success); }
+  .feedback-btn.done { border-color: var(--success); color: var(--success); }
   details {
     background: var(--card);
     border: 1px solid var(--border);
@@ -98,14 +121,16 @@
     text-align: center;
   }
   th, td { border: 1px solid var(--border); padding: 6px; }
-  th { background: #0d1117; color: var(--muted); }
+  th { background: var(--bg); color: var(--muted); }
   footer { text-align: center; margin-top: 22px; font-size: 0.8rem; color: var(--muted); }
 </style>
 </head>
 <body>
 <div class="container">
+  <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Switch Dark / Light theme">☀️ Light</button>
+
   <header>
-    <h1>ye:oc koDex <span style="font-size:0.9rem;color:var(--accent)">v2.0</span></h1>
+    <h1>ye:oc koDex <span style="font-size:0.9rem;color:var(--accent)">v2.2</span></h1>
     <div class="subtitle">Case-Sensitive Position-First T9 & Dual-Braille Cipher</div>
   </header>
 
@@ -121,17 +146,22 @@
       </div>
     </div>
 
-    <textarea id="inputText" placeholder="Type plain text to encode (e.g., Ye:oc koDex 2026)..." oninput="process()"></textarea>
+    <textarea id="inputText" placeholder="Type plain text to encode (e.g., Ye:oc koDex 2026!)..." oninput="process()"></textarea>
 
     <div class="output-header">
       <span class="label" id="outputLabel">Encoded Output</span>
-      <button class="copy-btn" id="copyBtn" onclick="copyOutput()">Copy Output</button>
+      <div class="output-actions">
+        <button onclick="swapText()" title="Move output to input and switch mode">⇅ Swap</button>
+        <button onclick="clearAll()">Clear</button>
+        <button class="feedback-btn" id="shareBtn" onclick="shareLink()">🔗 Share Link</button>
+        <button class="feedback-btn" id="copyBtn" onclick="copyOutput()">Copy Output</button>
+      </div>
     </div>
     <textarea id="outputText" readonly placeholder="Result appears here..."></textarea>
   </div>
 
   <details>
-    <summary>Master Reference Key (v2.0)</summary>
+    <summary>Master Reference Key (v2.2)</summary>
     <table>
       <tr><th>Key</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th></tr>
       <tr><td><strong>2</strong></td><td>A ⠁² | a ⠂²</td><td>B ⠆² | b ⠒²</td><td>C ⠇² | c ⠖²</td><td>—</td><td>—</td></tr>
@@ -144,6 +174,8 @@
       <tr><td><strong>9</strong></td><td>W ⠁⁹ | w ⠂⁹</td><td>X ⠆⁹ | x ⠒⁹</td><td>Y ⠇⁹ | y ⠖⁹</td><td>Z ⡇⁹ | z ⠶⁹</td><td>—</td></tr>
       <tr><td><strong>1 (1–5)</strong></td><td>1 ⠂¹</td><td>2 ⠒¹</td><td>3 ⠖¹</td><td>4 ⠶¹</td><td>5 ⠷¹</td></tr>
       <tr><td><strong>0 (6–0)</strong></td><td>6 ⠂⁰</td><td>7 ⠒⁰</td><td>8 ⠖⁰</td><td>9 ⠶⁰</td><td>0 ⠷⁰</td></tr>
+      <tr><td><strong>1 (Punct.)</strong></td><td>. ⠁¹</td><td>, ⠆¹</td><td>? ⠇¹</td><td>! ⡇¹</td><td>: ⠿¹</td></tr>
+      <tr><td><strong>0 (Punct.)</strong></td><td>- ⠁⁰</td><td>' ⠆⁰</td><td>" ⠇⁰</td><td>/ ⡇⁰</td><td>@ ⠿⁰</td></tr>
     </table>
   </details>
 
@@ -153,7 +185,7 @@
 </div>
 
 <script>
-const UPPER_CELLS = ['⠁', '⠆', '⠇', '⡇'];
+const UPPER_CELLS = ['⠁', '⠆', '⠇', '⡇', '⠿'];
 const LOWER_CELLS = ['⠂', '⠒', '⠖', '⠶', '⠷'];
 const SUP_DIGITS = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
 
@@ -170,7 +202,13 @@ const T9_MAP = {
   '0': ['6','7','8','9','0']
 };
 
+const PUNCT_MAP = {
+  '1': ['.', ',', '?', '!', ':'],
+  '0': ['-', "'", '"', '/', '@']
+};
+
 const ENCODE_LOOKUP = {};
+
 for (const [key, chars] of Object.entries(T9_MAP)) {
   chars.forEach((ch, idx) => {
     if (key === '1' || key === '0') {
@@ -191,6 +229,15 @@ for (const [key, chars] of Object.entries(T9_MAP)) {
   });
 }
 
+for (const [key, symbols] of Object.entries(PUNCT_MAP)) {
+  symbols.forEach((sym, idx) => {
+    ENCODE_LOOKUP[sym] = {
+      braille: UPPER_CELLS[idx] + SUP_DIGITS[key],
+      ascii: String.fromCharCode(65 + idx) + key
+    };
+  });
+}
+
 const DECODE_LOOKUP = {};
 for (const [plain, forms] of Object.entries(ENCODE_LOOKUP)) {
   DECODE_LOOKUP[forms.braille] = plain;
@@ -206,7 +253,7 @@ function setMode(m) {
   document.getElementById('modeDecode').classList.toggle('active', m === 'decode');
   document.getElementById('formatTabs').style.visibility = m === 'encode' ? 'visible' : 'hidden';
   document.getElementById('inputText').placeholder = m === 'encode'
-    ? 'Type plain text to encode (e.g., Ye:oc koDex 2026)...'
+    ? 'Type plain text to encode (e.g., Ye:oc koDex 2026!)...'
     : 'Paste ye:oc koDex (Braille or ASCII fallback) to decode...';
   document.getElementById('outputLabel').textContent = m === 'encode' ? 'Encoded Output' : 'Decoded Plain Text';
   process();
@@ -228,7 +275,7 @@ function process() {
     }
     document.getElementById('outputText').value = out;
   } else {
-    const tokens = input.match(/([⠁⠆⠇⡇⠂⠒⠖⠶⠷][⁰-⁹]|[A-Da-e][0-9]|[\s\S])/g) || [];
+    const tokens = input.match(/([⠁⠆⠇⡇⠿⠂⠒⠖⠶⠷][⁰¹²³⁴⁵⁶⁷⁸⁹]|[A-Ea-e][0-9]|[\s\S])/g) || [];
     let out = '';
     for (const tok of tokens) {
       out += DECODE_LOOKUP[tok] || tok;
@@ -237,18 +284,7 @@ function process() {
   }
 }
 
-function copyOutput() {
-  const out = document.getElementById('outputText');
-  if (!out.value) return;
-  navigator.clipboard.writeText(out.value);
-  const btn = document.getElementById('copyBtn');
-  btn.textContent = 'Copied!';
-  btn.classList.add('copied');
-  setTimeout(() => {
-    btn.textContent = 'Copy Output';
-    btn.classList.remove('copied');
-  }, 1500);
-}
-</script>
-</body>
-</html>
+function swapText() {
+  const inBox = document.getElementById('inputText');
+  const outBox = document.getElementById('outputText');
+  if (!outBox.value) return;
