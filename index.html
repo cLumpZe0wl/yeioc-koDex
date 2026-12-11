@@ -3,137 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ye:oc koDex v2.2 — Encoder & Decoder</title>
+<title>ye:oc koDex v2.2</title>
 <style>
-  :root {
-    --bg: #0d1117;
-    --card: #161b22;
-    --border: #30363d;
-    --text: #e6edf3;
-    --muted: #8b949e;
-    --accent: #58a6ff;
-    --btn-bg: #21262d;
-    --btn-active-text: #0d1117;
-    --success: #3fb950;
-  }
-  body.light {
-    --bg: #f6f8fa;
-    --card: #ffffff;
-    --border: #d0d7de;
-    --text: #1f2328;
-    --muted: #656d76;
-    --accent: #0969da;
-    --btn-bg: #f3f4f6;
-    --btn-active-text: #ffffff;
-    --success: #1a7f37;
-  }
-  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    margin: 0;
-    padding: 20px 14px 40px;
-    display: flex;
-    justify-content: center;
-    transition: background 0.2s, color 0.2s;
-  }
-  .container { width: 100%; max-width: 720px; position: relative; }
-  header { text-align: center; margin-bottom: 22px; padding-top: 8px; }
-  .theme-btn {
-    position: absolute;
-    top: 0;
-    right: 0;
-    padding: 6px 10px;
-    font-size: 0.85rem;
-  }
-  h1 { margin: 0 0 6px; font-size: 1.8rem; letter-spacing: -0.5px; }
-  .subtitle { color: var(--muted); font-size: 0.9rem; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 16px;
-  }
-  .controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-  button {
-    background: var(--btn-bg);
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 8px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 0.88rem;
-    font-weight: 500;
-    transition: 0.15s;
-  }
-  button:hover { border-color: var(--muted); }
-  button.active {
-    background: var(--accent);
-    color: var(--btn-active-text);
-    border-color: var(--accent);
-    font-weight: 600;
-  }
-  textarea {
-    width: 100%;
-    min-height: 120px;
-    background: var(--bg);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px;
-    font-size: 1.05rem;
-    line-height: 1.5;
-    resize: vertical;
-  }
-  textarea:focus { outline: none; border-color: var(--accent); }
-  .output-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    margin: 14px 0 8px;
-    gap: 8px;
-  }
-  .output-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-  .label { font-size: 0.85rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-  .feedback-btn.done { border-color: var(--success); color: var(--success); }
-  details {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 16px;
-  }
-  summary { cursor: pointer; font-weight: 600; color: var(--accent); }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 12px;
-    font-size: 0.85rem;
-    text-align: center;
-  }
-  th, td { border: 1px solid var(--border); padding: 6px; }
-  th { background: var(--bg); color: var(--muted); }
-  footer { text-align: center; margin-top: 22px; font-size: 0.8rem; color: var(--muted); }
+:root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--btn:#21262d;--btn-txt:#0d1117;--ok:#3fb950}
+body.light{--bg:#f6f8fa;--card:#ffffff;--border:#d0d7de;--text:#1f2328;--muted:#656d76;--accent:#0969da;--btn:#f3f4f6;--btn-txt:#ffffff;--ok:#1a7f37}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--text);margin:0;padding:20px 14px 40px;display:flex;justify-content:center;transition:.2s}
+.container{width:100%;max-width:720px;position:relative}
+header{text-align:center;margin-bottom:20px;padding-top:8px}
+.theme-btn{position:absolute;top:0;right:0;padding:6px 10px;font-size:.85rem}
+h1{margin:0 0 6px;font-size:1.8rem}
+.subtitle{color:var(--muted);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+.controls,.output-header{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.controls{margin-bottom:12px}
+.output-header{margin:14px 0 8px}
+.tabs,.output-actions{display:flex;gap:6px;flex-wrap:wrap}
+button{background:var(--btn);color:var(--text);border:1px solid var(--border);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:.88rem;font-weight:500}
+button.active{background:var(--accent);color:var(--btn-txt);border-color:var(--accent);font-weight:600}
+textarea{width:100%;min-height:115px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:12px;font-size:1.05rem;line-height:1.5;resize:vertical}
+textarea:focus{outline:none;border-color:var(--accent)}
+.label{font-size:.85rem;color:var(--muted);font-weight:600;text-transform:uppercase}
+.done{border-color:var(--ok);color:var(--ok)}
+details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600;color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.85rem;text-align:center}
+th,td{border:1px solid var(--border);padding:6px}
+th{background:var(--bg);color:var(--muted)}
+footer{text-align:center;margin-top:20px;font-size:.8rem;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="container">
-  <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Switch Dark / Light theme">☀️ Light</button>
-
+  <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
   <header>
-    <h1>ye:oc koDex <span style="font-size:0.9rem;color:var(--accent)">v2.2</span></h1>
+    <h1>ye:oc koDex <span style="font-size:.9rem;color:var(--accent)">v2.2</span></h1>
     <div class="subtitle">Case-Sensitive Position-First T9 & Dual-Braille Cipher</div>
   </header>
-
   <div class="card">
     <div class="controls">
       <div class="tabs">
@@ -145,21 +51,18 @@
         <button id="fmtAscii" onclick="setFormat('ascii')">ASCII Fallback</button>
       </div>
     </div>
-
     <textarea id="inputText" placeholder="Type plain text to encode (e.g., Ye:oc koDex 2026!)..." oninput="process()"></textarea>
-
     <div class="output-header">
       <span class="label" id="outputLabel">Encoded Output</span>
       <div class="output-actions">
-        <button onclick="swapText()" title="Move output to input and switch mode">⇅ Swap</button>
+        <button onclick="swapText()">⇅ Swap</button>
         <button onclick="clearAll()">Clear</button>
-        <button class="feedback-btn" id="shareBtn" onclick="shareLink()">🔗 Share Link</button>
-        <button class="feedback-btn" id="copyBtn" onclick="copyOutput()">Copy Output</button>
+        <button id="shareBtn" onclick="shareLink()">🔗 Share</button>
+        <button id="copyBtn" onclick="copyOutput()">Copy</button>
       </div>
     </div>
     <textarea id="outputText" readonly placeholder="Result appears here..."></textarea>
   </div>
-
   <details>
     <summary>Master Reference Key (v2.2)</summary>
     <table>
@@ -178,114 +81,28 @@
       <tr><td><strong>0 (Punct.)</strong></td><td>- ⠁⁰</td><td>' ⠆⁰</td><td>" ⠇⁰</td><td>/ ⡇⁰</td><td>@ ⠿⁰</td></tr>
     </table>
   </details>
-
-  <footer>
-    Created by <strong>cLumpZe0wl</strong> &bull; Assisted by <strong>Google AI</strong> &bull; Est. Dec 11, 2026
-  </footer>
+  <footer>Created by <strong>cLumpZe0wl</strong> &bull; Assisted by <strong>Google AI</strong> &bull; Est. Dec 11, 2026</footer>
 </div>
-
 <script>
-const UPPER_CELLS = ['⠁', '⠆', '⠇', '⡇', '⠿'];
-const LOWER_CELLS = ['⠂', '⠒', '⠖', '⠶', '⠷'];
-const SUP_DIGITS = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
-
-const T9_MAP = {
-  '2': ['A','B','C'],
-  '3': ['D','E','F'],
-  '4': ['G','H','I'],
-  '5': ['J','K','L'],
-  '6': ['M','N','O'],
-  '7': ['P','Q','R','S'],
-  '8': ['T','U','V'],
-  '9': ['W','X','Y','Z'],
-  '1': ['1','2','3','4','5'],
-  '0': ['6','7','8','9','0']
-};
-
-const PUNCT_MAP = {
-  '1': ['.', ',', '?', '!', ':'],
-  '0': ['-', "'", '"', '/', '@']
-};
-
-const ENCODE_LOOKUP = {};
-
-for (const [key, chars] of Object.entries(T9_MAP)) {
-  chars.forEach((ch, idx) => {
-    if (key === '1' || key === '0') {
-      ENCODE_LOOKUP[ch] = {
-        braille: LOWER_CELLS[idx] + SUP_DIGITS[key],
-        ascii: String.fromCharCode(97 + idx) + key
-      };
-    } else {
-      ENCODE_LOOKUP[ch] = {
-        braille: UPPER_CELLS[idx] + SUP_DIGITS[key],
-        ascii: String.fromCharCode(65 + idx) + key
-      };
-      ENCODE_LOOKUP[ch.toLowerCase()] = {
-        braille: LOWER_CELLS[idx] + SUP_DIGITS[key],
-        ascii: String.fromCharCode(97 + idx) + key
-      };
-    }
-  });
-}
-
-for (const [key, symbols] of Object.entries(PUNCT_MAP)) {
-  symbols.forEach((sym, idx) => {
-    ENCODE_LOOKUP[sym] = {
-      braille: UPPER_CELLS[idx] + SUP_DIGITS[key],
-      ascii: String.fromCharCode(65 + idx) + key
-    };
-  });
-}
-
-const DECODE_LOOKUP = {};
-for (const [plain, forms] of Object.entries(ENCODE_LOOKUP)) {
-  DECODE_LOOKUP[forms.braille] = plain;
-  DECODE_LOOKUP[forms.ascii] = plain;
-}
-
-let mode = 'encode';
-let format = 'braille';
-
-function setMode(m) {
-  mode = m;
-  document.getElementById('modeEncode').classList.toggle('active', m === 'encode');
-  document.getElementById('modeDecode').classList.toggle('active', m === 'decode');
-  document.getElementById('formatTabs').style.visibility = m === 'encode' ? 'visible' : 'hidden';
-  document.getElementById('inputText').placeholder = m === 'encode'
-    ? 'Type plain text to encode (e.g., Ye:oc koDex 2026!)...'
-    : 'Paste ye:oc koDex (Braille or ASCII fallback) to decode...';
-  document.getElementById('outputLabel').textContent = m === 'encode' ? 'Encoded Output' : 'Decoded Plain Text';
-  process();
-}
-
-function setFormat(f) {
-  format = f;
-  document.getElementById('fmtBraille').classList.toggle('active', f === 'braille');
-  document.getElementById('fmtAscii').classList.toggle('active', f === 'ascii');
-  process();
-}
-
-function process() {
-  const input = document.getElementById('inputText').value;
-  if (mode === 'encode') {
-    let out = '';
-    for (const ch of input) {
-      out += ENCODE_LOOKUP[ch] ? ENCODE_LOOKUP[ch][format] : ch;
-    }
-    document.getElementById('outputText').value = out;
-  } else {
-    const tokens = input.match(/([⠁⠆⠇⡇⠿⠂⠒⠖⠶⠷][⁰¹²³⁴⁵⁶⁷⁸⁹]|[A-Ea-e][0-9]|[\s\S])/g) || [];
-    let out = '';
-    for (const tok of tokens) {
-      out += DECODE_LOOKUP[tok] || tok;
-    }
-    document.getElementById('outputText').value = out;
-  }
-}
-
-function swapText() {
-  const inBox = document.getElementById('inputText');
-  const outBox = document.getElementById('outputText');
-  if (!outBox.value) return;
-  inBox.value = outBox.value;
+const U=['⠁','⠆','⠇','⡇','⠿'],L=['⠂','⠒','⠖','⠶','⠷'],S={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const M={'2':['A','B','C'],'3':['D','E','F'],'4':['G','H','I'],'5':['J','K','L'],'6':['M','N','O'],'7':['P','Q','R','S'],'8':['T','U','V'],'9':['W','X','Y','Z'],'1':['1','2','3','4','5'],'0':['6','7','8','9','0']};
+const P={'1':['.',',','?','!',':'],'0':['-',"'",'"','/','@']};
+const ENC={},DEC={};
+for(const[k,a]of Object.entries(M))a.forEach((c,i)=>{if(k==='1'||k==='0')ENC[c]={b:L[i]+S[k],a:String.fromCharCode(97+i)+k};else{ENC[c]={b:U[i]+S[k],a:String.fromCharCode(65+i)+k};ENC[c.toLowerCase()]={b:L[i]+S[k],a:String.fromCharCode(97+i)+k};}});
+for(const[k,a]of Object.entries(P))a.forEach((c,i)=>{ENC[c]={b:U[i]+S[k],a:String.fromCharCode(65+i)+k};});
+for(const[p,f]of Object.entries(ENC)){DEC[f.b]=p;DEC[f.a]=p;}
+let mode='encode',fmt='braille';
+function setMode(m){mode=m;document.getElementById('modeEncode').classList.toggle('active',m==='encode');document.getElementById('modeDecode').classList.toggle('active',m==='decode');document.getElementById('formatTabs').style.visibility=m==='encode'?'visible':'hidden';document.getElementById('inputText').placeholder=m==='encode'?'Type plain text to encode (e.g., Ye:oc koDex 2026!)...':'Paste ye:oc koDex (Braille or ASCII fallback) to decode...';document.getElementById('outputLabel').textContent=m==='encode'?'Encoded Output':'Decoded Plain Text';process();}
+function setFormat(f){fmt=f;document.getElementById('fmtBraille').classList.toggle('active',f==='braille');document.getElementById('fmtAscii').classList.toggle('active',f==='ascii');process();}
+function process(){const v=document.getElementById('inputText').value;if(mode==='encode'){let o='';for(const c of v)o+=ENC[c]?ENC[c][fmt==='braille'?'b':'a']:c;document.getElementById('outputText').value=o;}else{const t=v.match(/([⠁⠆⠇⡇⠿⠂⠒⠖⠶⠷][⁰¹²³⁴⁵⁶⁷⁸⁹]|[A-Ea-e][0-9]|[\s\S])/g)||[];let o='';for(const x of t)o+=DEC[x]||x;document.getElementById('outputText').value=o;}}
+function swapText(){const i=document.getElementById('inputText'),o=document.getElementById('outputText');if(!o.value)return;i.value=o.value;setMode(mode==='encode'?'decode':'encode');}
+function clearAll(){document.getElementById('inputText').value='';document.getElementById('outputText').value='';if(location.search)history.replaceState(null,'',location.pathname);}
+function cp(t,e){if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(t);else if(e){e.select();document.execCommand('copy');}}
+function flash(id,t,o){const b=document.getElementById(id);b.textContent=t;b.classList.add('done');setTimeout(()=>{b.textContent=o;b.classList.remove('done');},1500);}
+function copyOutput(){const o=document.getElementById('outputText');if(!o.value)return;cp(o.value,o);flash('copyBtn','Copied!','Copy');}
+function shareLink(){const c=mode==='encode'?document.getElementById('outputText').value:document.getElementById('inputText').value;if(!c)return;const u=new URL(location.href);u.searchParams.set('d',c);cp(u.toString());flash('shareBtn','Copied!','🔗 Share');}
+function toggleTheme(){const l=document.body.classList.toggle('light');document.getElementById('themeBtn').textContent=l?'🌙 Dark':'☀️ Light';localStorage.setItem('yeoc_theme',l?'light':'dark');}
+(function(){if(localStorage.getItem('yeoc_theme')==='light'){document.body.classList.add('light');document.getElementById('themeBtn').textContent='🌙 Dark';}const d=new URLSearchParams(location.search).get('d');if(d){document.getElementById('inputText').value=d;setMode('decode');}})();
+</script>
+</body>
+</html>
