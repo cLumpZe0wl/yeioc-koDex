@@ -103,6 +103,4 @@ function copyOutput(){const o=document.getElementById('outputText');if(!o.value)
 function shareLink(){const c=mode==='encode'?document.getElementById('outputText').value:document.getElementById('inputText').value;if(!c)return;const u=new URL(location.href);u.searchParams.set('d',c);cp(u.toString());flash('shareBtn','Copied!','🔗 Share');}
 function toggleTheme(){const l=document.body.classList.toggle('light');document.getElementById('themeBtn').textContent=l?'🌙 Dark':'☀️ Light';localStorage.setItem('yeoc_theme',l?'light':'dark');}
 (function(){if(localStorage.getItem('yeoc_theme')==='light'){document.body.classList.add('light');document.getElementById('themeBtn').textContent='🌙 Dark';}const d=new URLSearchParams(location.search).get('d');if(d){document.getElementById('inputText').value=d;setMode('decode');}})();
-</script>
-</body>
-</html>
+</script></body></html>
