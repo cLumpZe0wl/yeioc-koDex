@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ye:oc koDex v2.3.3</title>
+<title>ye:oc koDex v2.3.4</title>
 <style>
 :root{color-scheme:dark;--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--btn:#21262d;--btn-txt:#0d1117;--ok:#3fb950}
 html.light,body.light{color-scheme:light;--bg:#ffffff;--card:#ffffff;--border:#d0d7de;--text:#1f2328;--muted:#656d76;--accent:#0969da;--btn:#f3f4f6;--btn-txt:#ffffff;--ok:#1a7f37}
@@ -38,7 +38,7 @@ footer{text-align:center;margin-top:20px;font-size:.8rem;color:var(--muted)}
 <div class="container">
 <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
 <header>
-<h1>ye:oc koDex <span style="font-size:.9rem;color:var(--accent)">v2.3</span></h1>
+<h1>ye:oc koDex <span style="font-size:.9rem;color:var(--accent)">v2.3.4</span></h1>
 <div class="subtitle">Case-Sensitive Position-First T9 & Dual-Braille Cipher</div>
 </header>
 <div class="card">
@@ -180,17 +180,21 @@ function toggleTheme(){
   localStorage.setItem('theme',isLight?'light':'dark');
 }
 
-if(localStorage.getItem('theme')==='light'){
-  document.documentElement.classList.add('light');
-  document.body.classList.add('light');
-  document.getElementById('themeBtn').textContent='🌙 Dark';
-}
-
-const params = new URLSearchParams(location.search);
-if(params.has('t')){
-  document.getElementById('inputText').value = params.get('t');
-  if(params.get('f') === 'ascii') setFormat('ascii');
-  setMode(params.get('m') === 'decode' ? 'decode' : 'encode');
-  history.replaceState(null, '', location.pathname);
-}
-</script></body></html>
+(function init(){
+  if(localStorage.getItem('theme')==='light'){
+    document.documentElement.classList.add('light');
+    document.body.classList.add('light');
+    document.getElementById('themeBtn').textContent='🌙 Dark';
+  }
+  const params = new URLSearchParams(window.location.search);
+  const text = params.get('t');
+  if(text !== null){
+    document.getElementById('inputText').value = text;
+    if(params.get('f') === 'ascii') setFormat('ascii');
+    setMode(params.get('m') === 'decode' ? 'decode' : 'encode');
+    window.history.replaceState(null, '', window.location.pathname);
+  }
+})();
+</script>
+</body>
+</html>
