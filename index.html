@@ -1,11 +1,13 @@
 
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0d1117">
-<title>ye:oc koDex v2.5.0</title>
+<title>ye:oc koDex v2.5.1</title>
 <style>
 :root{color-scheme:dark;--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--btn:#21262d;--btn-txt:#0d1117;--ok:#3fb950}
 html.light,body.light{color-scheme:light;--bg:#ffffff;--card:#ffffff;--border:#d0d7de;--text:#1f2328;--muted:#656d76;--accent:#0969da;--btn:#f3f4f6;--btn-txt:#ffffff;--ok:#1a7f37}
@@ -58,7 +60,7 @@ footer{text-align:center;margin-top:20px;font-size:.8rem;color:var(--muted)}
 <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
 </div>
 <header>
-<h1><a href="./" onclick="location.href=location.pathname;return false;">ye:oc koDex <span style="font-size:.9rem;color:var(--accent)">v2.5.0</span></a></h1>
+<h1><a href="./" onclick="location.href=location.pathname;return false;">ye:oc koDex <span style="font-size:.9rem;color:var(--accent)">v2.5.1</span></a></h1>
 <div class="subtitle" id="subTitle">Case-Sensitive Position-First T9 & Dual-Braille Cipher</div>
 </header>
 <div class="card">
@@ -110,6 +112,7 @@ footer{text-align:center;margin-top:20px;font-size:.8rem;color:var(--muted)}
 </div>
 
 
+
 <details>
 <summary id="refSummary">Master Reference Key (v2.3)</summary>
 <table>
@@ -156,6 +159,10 @@ for(const[k,a]of Object.entries(M))a.forEach((c,i)=>{
 });
 for(const[p,f]of Object.entries(BASE_ENC)){BASE_DEC[f.b]=p;BASE_DEC[f.a]=p;}
 
+const SUP_TO_CIR={'⁰':'⓪','¹':'①','²':'②','³':'③','⁴':'④','⁵':'⑤','⁶':'⑥','⁷':'⑦','⁸':'⑧','⁹':'⑨'};
+const CIR_TO_SUP={};
+for(const[sup,cir]of Object.entries(SUP_TO_CIR))CIR_TO_SUP[cir]=sup;
+
 const I18N={
   en:{
     langBtn:'🌐 BM',install:'📲 Install',toneOn:'🔊 Tone',toneOff:'🔇 Mute',light:'☀️ Light',dark:'🌙 Dark',
@@ -196,6 +203,7 @@ const I18N={
 };
 
 let lang='en',mode='encode',fmt='braille',soundOn=true,t9Upper=false,lastKey='',lastTapTime=0,tapIdx=0,audioCtx=null,deferredPrompt=null;
+
 
 
 function applyLang(){
@@ -282,14 +290,14 @@ function process(){
   const{ENC,DEC,shifted}=getActiveMaps();
   let o='';
   if(mode==='encode'){
-    for(const c of v)o+=ENC[c]?ENC[c][fmt==='braille'?'b':'a']:c;
+    for(const c of v)o+=ENC[c]?ENC[c][fmt==='braille'?'b':'a']:(SUP_TO_CIR[c]||c);
   }else{
-    const tokens=v.match(/([⠁⠆⠇⡇⠿⠂⠒⠖⠶⠷][⁰¹²³⁴⁵⁶⁷⁸⁹]|[A-Ea-e][0-9]|[\s\S])/g)||[];
-    for(const x of tokens)o+=DEC[x]||x;
+    const tokens=v.match(/([⠁⠆⠇⡇⠿⠂⠒⠖⠶⠷][⁰¹²³⁴⁵⁶⁷⁸⁹]|[A-Ea-e][0-9]|[⓪①②③④⑤⑥⑦⑧⑨]|[\s\S])/g)||[];
+    for(const x of tokens)o+=DEC[x]||CIR_TO_SUP[x]||x;
   }
   document.getElementById('outputText').value=o;
   const inCount=[...v].length;
-  const outTokens=(o.match(/([⠁⠆⠇⡇⠿⠂⠒⠖⠶⠷][⁰¹²³⁴⁵⁶⁷⁸⁹]|[A-Ea-e][0-9]|[\s\S])/g)||[]).length;
+  const outTokens=(o.match(/([⠁⠆⠇⡇⠿⠂⠒⠖⠶⠷][⁰¹²³⁴⁵⁶⁷⁸⁹]|[A-Ea-e][0-9]|[⓪①②③④⑤⑥⑦⑧⑨]|[\s\S])/g)||[]).length;
   document.getElementById('statCounts').textContent=t.stat(inCount,outTokens);
   document.getElementById('statKeyStatus').textContent=shifted?t.keyAct:t.keyStd;
 }
@@ -366,7 +374,7 @@ function pressT9(k){
 
   if(isCycle){
     if(mode==='decode'){
-      const tokens=ta.value.match(/([⠁⠆⠇⡇⠿⠂⠒⠖⠶⠷][⁰¹²³⁴⁵⁶⁷⁸⁹]|[A-Ea-e][0-9]|[\s\S])/g)||[];
+      const tokens=ta.value.match(/([⠁⠆⠇⡇⠿⠂⠒⠖⠶⠷][⁰¹²³⁴⁵⁶⁷⁸⁹]|[A-Ea-e][0-9]|[⓪①②③④⑤⑥⑦⑧⑨]|[\s\S])/g)||[];
       tokens.pop();tokens.push(token);
       ta.value=tokens.join('');
     }else{
@@ -377,6 +385,8 @@ function pressT9(k){
   }
   process();
 }
+                                                                                                        
+
 
 function swapText(){
   const i=document.getElementById('inputText'),o=document.getElementById('outputText');
@@ -416,7 +426,7 @@ function exportTxt(){
   const o=document.getElementById('outputText').value;
   if(!o)return;
   const t=I18N[lang];
-  const content=`ye:oc koDex v2.5.0 Export\nMode: ${mode.toUpperCase()} (${fmt})\nDate: ${new Date().toLocaleString()}\n----------------------------------------\n${o}\n`;
+  const content=`ye:oc koDex v2.5.1 Export\nMode: ${mode.toUpperCase()} (${fmt})\nDate: ${new Date().toLocaleString()}\n----------------------------------------\n${o}\n`;
   const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
@@ -480,8 +490,7 @@ function renderBrandedCard(qrImg){
   ctx.strokeStyle=isLight?'#d0d7de':'#30363d';
   ctx.lineWidth=2;ctx.stroke();
 
-
-    if(qrImg)ctx.drawImage(qrImg,qrX,qrY,qrSize,qrSize);
+  if(qrImg)ctx.drawImage(qrImg,qrX,qrY,qrSize,qrSize);
 
   const bW=128,bH=48,bX=(600-bW)/2,bY=qrY+(qrSize-bH)/2;
   ctx.fillStyle='#0d1117';
@@ -499,7 +508,7 @@ function renderBrandedCard(qrImg){
   ctx.font='16px monospace';
   ctx.fillText('clumpze0wl.github.io/yeioc-koDex',300,695);
   ctx.font='14px system-ui,-apple-system,sans-serif';
-  ctx.fillText('Official Cipher Card • v2.5.0',300,726);
+  ctx.fillText('Official Cipher Card • v2.5.1',300,726);
 }
 
 function openQR(){
@@ -552,7 +561,7 @@ function setupPWA(){
   document.head.appendChild(link);
 
   if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
-    const swCode=`const C='yeioc-v250';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./']))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
+    const swCode=`const C='yeioc-v251';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./']))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
     const swBlob=new Blob([swCode],{type:'application/javascript'});
     navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(()=>{});
   }
@@ -593,3 +602,27 @@ function installPWA(){
 </html>
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+  
