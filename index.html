@@ -192,9 +192,5 @@ if(params.has('t')){
   if(params.get('f') === 'ascii') setFormat('ascii');
   setMode(params.get('m') === 'decode' ? 'decode' : 'encode');
   history.replaceState(null, '', location.pathname);
-} else if(params.has('d') || params.has('c')){
-  document.getElementById('inputText').value = params.get('d') || params.get('c');
-  setMode('decode');
-  history.replaceState(null, '', location.pathname);
 }
 </script></body></html>
