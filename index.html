@@ -7,7 +7,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0d1117">
-<title>ye:oc koDex v2.5.1</title>
+<title>ye:oc koDex v2.5.2</title>
 <style>
 :root{color-scheme:dark;--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--btn:#21262d;--btn-txt:#0d1117;--ok:#3fb950}
 html.light,body.light{color-scheme:light;--bg:#ffffff;--card:#ffffff;--border:#d0d7de;--text:#1f2328;--muted:#656d76;--accent:#0969da;--btn:#f3f4f6;--btn-txt:#ffffff;--ok:#1a7f37}
@@ -60,7 +60,7 @@ footer{text-align:center;margin-top:20px;font-size:.8rem;color:var(--muted)}
 <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
 </div>
 <header>
-<h1><a href="./" onclick="location.href=location.pathname;return false;">ye:oc koDex <span style="font-size:.9rem;color:var(--accent)">v2.5.1</span></a></h1>
+<h1><a href="./" onclick="location.href=location.pathname;return false;">ye:oc koDex <span style="font-size:.9rem;color:var(--accent)">v2.5.2</span></a></h1>
 <div class="subtitle" id="subTitle">Case-Sensitive Position-First T9 & Dual-Braille Cipher</div>
 </header>
 <div class="card">
@@ -80,17 +80,17 @@ footer{text-align:center;margin-top:20px;font-size:.8rem;color:var(--muted)}
 </div>
 <textarea id="inputText" placeholder="Type plain text to encode (e.g., Ye:oc koDex 2026!)..." oninput="process()"></textarea>
 <div class="t9-pad" id="t9Pad">
-<button class="t9-btn" onclick="pressT9('1')"><span class="t9-num">1</span><span class="t9-sub">1–5</span></button>
-<button class="t9-btn" onclick="pressT9('2')"><span class="t9-num">2</span><span class="t9-sub">ABC</span></button>
-<button class="t9-btn" onclick="pressT9('3')"><span class="t9-num">3</span><span class="t9-sub">DEF</span></button>
-<button class="t9-btn" onclick="pressT9('4')"><span class="t9-num">4</span><span class="t9-sub">GHI</span></button>
-<button class="t9-btn" onclick="pressT9('5')"><span class="t9-num">5</span><span class="t9-sub">JKL</span></button>
-<button class="t9-btn" onclick="pressT9('6')"><span class="t9-num">6</span><span class="t9-sub">MNO</span></button>
-<button class="t9-btn" onclick="pressT9('7')"><span class="t9-num">7</span><span class="t9-sub">PQRS</span></button>
-<button class="t9-btn" onclick="pressT9('8')"><span class="t9-num">8</span><span class="t9-sub">TUV</span></button>
-<button class="t9-btn" onclick="pressT9('9')"><span class="t9-num">9</span><span class="t9-sub">WXYZ</span></button>
+<button class="t9-btn" onclick="pressT9('1')"><span class="t9-num">1</span><span class="t9-sub">.,?! 1</span></button>
+<button class="t9-btn" onclick="pressT9('2')"><span class="t9-num">2</span><span class="t9-sub">ABC 2</span></button>
+<button class="t9-btn" onclick="pressT9('3')"><span class="t9-num">3</span><span class="t9-sub">DEF 3</span></button>
+<button class="t9-btn" onclick="pressT9('4')"><span class="t9-num">4</span><span class="t9-sub">GHI 4</span></button>
+<button class="t9-btn" onclick="pressT9('5')"><span class="t9-num">5</span><span class="t9-sub">JKL 5</span></button>
+<button class="t9-btn" onclick="pressT9('6')"><span class="t9-num">6</span><span class="t9-sub">MNO 6</span></button>
+<button class="t9-btn" onclick="pressT9('7')"><span class="t9-num">7</span><span class="t9-sub">PQRS 7</span></button>
+<button class="t9-btn" onclick="pressT9('8')"><span class="t9-num">8</span><span class="t9-sub">TUV 8</span></button>
+<button class="t9-btn" onclick="pressT9('9')"><span class="t9-num">9</span><span class="t9-sub">WXYZ 9</span></button>
 <button class="t9-btn" onclick="pressT9('case')"><span class="t9-num">⇧</span><span class="t9-sub" id="caseIndicator">abc</span></button>
-<button class="t9-btn" onclick="pressT9('0')"><span class="t9-num">0</span><span class="t9-sub">6–0 / ␣</span></button>
+<button class="t9-btn" onclick="pressT9('0')"><span class="t9-num">0</span><span class="t9-sub">␣ / 0</span></button>
 <button class="t9-btn" onclick="pressT9('del')"><span class="t9-num">⌫</span><span class="t9-sub" id="delSub">DEL</span></button>
 </div>
 <div class="output-header">
@@ -162,6 +162,19 @@ for(const[p,f]of Object.entries(BASE_ENC)){BASE_DEC[f.b]=p;BASE_DEC[f.a]=p;}
 const SUP_TO_CIR={'⁰':'⓪','¹':'①','²':'②','³':'③','⁴':'④','⁵':'⑤','⁶':'⑥','⁷':'⑦','⁸':'⑧','⁹':'⑨'};
 const CIR_TO_SUP={};
 for(const[sup,cir]of Object.entries(SUP_TO_CIR))CIR_TO_SUP[cir]=sup;
+
+const T9_CLASSIC={
+  '1':['.',',','?','!',"'",'"','-',':','@','/','1'],
+  '2':['A','B','C','2'],
+  '3':['D','E','F','3'],
+  '4':['G','H','I','4'],
+  '5':['J','K','L','5'],
+  '6':['M','N','O','6'],
+  '7':['P','Q','R','S','7'],
+  '8':['T','U','V','8'],
+  '9':['W','X','Y','Z','9'],
+  '0':[' ','0']
+};
 
 const I18N={
   en:{
@@ -349,17 +362,14 @@ function pressT9(k){
   }
   if(k==='del'){
     const arr=[...ta.value];
-    if(mode==='decode'&&arr.length>=2&&/[⁰¹²³⁴⁵⁶⁷⁸⁹0-9]/.test(arr[arr.length-1])){
-      arr.splice(-2,2);
-    }else{
-      arr.pop();
-    }
+    arr.pop();
     ta.value=arr.join('');
     lastKey='';
     process();
     return;
   }
-  const pool=k==='0'?['6','7','8','9','0',' ']:M[k];
+  const pool=T9_CLASSIC[k];
+  if(!pool)return;
   const now=Date.now();
   const isCycle=(k===lastKey&&(now-lastTapTime)<900);
   tapIdx=isCycle?(tapIdx+1)%pool.length:0;
@@ -367,25 +377,14 @@ function pressT9(k){
   let ch=pool[tapIdx];
   if(/[A-Z]/.test(ch)&&!t9Upper)ch=ch.toLowerCase();
 
-  let token=ch;
-  if(mode==='decode'&&ch!==' '){
-    token=BASE_ENC[ch]?BASE_ENC[ch][fmt==='braille'?'b':'a']:ch;
-  }
-
   if(isCycle){
-    if(mode==='decode'){
-      const tokens=ta.value.match(/([⠁⠆⠇⡇⠿⠂⠒⠖⠶⠷][⁰¹²³⁴⁵⁶⁷⁸⁹]|[A-Ea-e][0-9]|[⓪①②③④⑤⑥⑦⑧⑨]|[\s\S])/g)||[];
-      tokens.pop();tokens.push(token);
-      ta.value=tokens.join('');
-    }else{
-      ta.value=ta.value.slice(0,-1)+token;
-    }
+    ta.value=ta.value.slice(0,-1)+ch;
   }else{
-    ta.value+=token;
+    ta.value+=ch;
   }
   process();
 }
-                                                                                                        
+
 
 
 function swapText(){
@@ -426,7 +425,7 @@ function exportTxt(){
   const o=document.getElementById('outputText').value;
   if(!o)return;
   const t=I18N[lang];
-  const content=`ye:oc koDex v2.5.1 Export\nMode: ${mode.toUpperCase()} (${fmt})\nDate: ${new Date().toLocaleString()}\n----------------------------------------\n${o}\n`;
+  const content=`ye:oc koDex v2.5.2 Export\nMode: ${mode.toUpperCase()} (${fmt})\nDate: ${new Date().toLocaleString()}\n----------------------------------------\n${o}\n`;
   const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
@@ -508,7 +507,7 @@ function renderBrandedCard(qrImg){
   ctx.font='16px monospace';
   ctx.fillText('clumpze0wl.github.io/yeioc-koDex',300,695);
   ctx.font='14px system-ui,-apple-system,sans-serif';
-  ctx.fillText('Official Cipher Card • v2.5.1',300,726);
+  ctx.fillText('Official Cipher Card • v2.5.2',300,726);
 }
 
 function openQR(){
@@ -552,7 +551,7 @@ function toggleTheme(){
 }
 
 function setupPWA(){
-  const iconSvg=`<svg xmlns="http://w3.org" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0d1117"/><rect x="8" y="8" width="176" height="176" rx="34" fill="none" stroke="#58a6ff" stroke-width="8"/><text x="96" y="108" font-family="monospace" font-size="44" font-weight="bold" fill="#58a6ff" text-anchor="middle">ye:oc</text><text x="96" y="144" font-family="sans-serif" font-size="22" fill="#e6edf3" text-anchor="middle">koDex</text></svg>`;
+  const iconSvg='<svg xmlns="'+'http://w3.org'+'" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0d1117"/><rect x="8" y="8" width="176" height="176" rx="34" fill="none" stroke="#58a6ff" stroke-width="8"/><text x="96" y="108" font-family="monospace" font-size="44" font-weight="bold" fill="#58a6ff" text-anchor="middle">ye:oc</text><text x="96" y="144" font-family="sans-serif" font-size="22" fill="#e6edf3" text-anchor="middle">koDex</text></svg>';
   const iconUrl='data:image/svg+xml;base64,'+btoa(iconSvg);
   const manifest={name:'ye:oc koDex',short_name:'ye:oc koDex',start_url:'./',display:'standalone',background_color:'#0d1117',theme_color:'#0d1117',icons:[{src:iconUrl,sizes:'192x192',type:'image/svg+xml'}]};
   const link=document.createElement('link');
@@ -561,7 +560,7 @@ function setupPWA(){
   document.head.appendChild(link);
 
   if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
-    const swCode=`const C='yeioc-v251';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./']))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
+    const swCode=`const C='yeioc-v252';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./']))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
     const swBlob=new Blob([swCode],{type:'application/javascript'});
     navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(()=>{});
   }
@@ -619,8 +618,17 @@ function installPWA(){
 
 
 
-  
 
+
+
+
+
+
+
+
+
+
+  
 
 
 
