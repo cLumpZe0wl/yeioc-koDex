@@ -5,7 +5,7 @@
 
 **Case-Sensitive Position-First T9 & Dual-Braille Cipher**
 
-🔗 **[Launch Live App](https://clumpze0wl.github.io/yeioc-koDex/)**
+🔗 **[Launch ye:oc koDex](https://clumpze0wl.github.io/yeioc-koDex/)**
 
 ## Overview
 
