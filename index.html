@@ -88,19 +88,110 @@ const M={'2':['A','B','C'],'3':['D','E','F'],'4':['G','H','I'],'5':['J','K','L']
 const ENC={},DEC={};
 for(const[k,a]of Object.entries(M))a.forEach((c,i)=>{if(k==='1'||k==='0')ENC[c]={b:L[i]+S[k],a:String.fromCharCode(97+i)+k};else{ENC[c]={b:U[i]+S[k],a:String.fromCharCode(65+i)+k};ENC[c.toLowerCase()]={b:L[i]+S[k],a:String.fromCharCode(97+i)+k};}});
 for(const[p,f]of Object.entries(ENC)){DEC[f.b]=p;DEC[f.a]=p;}
+
 let mode='encode',fmt='braille';
-function setMode(m){mode=m;document.getElementById('modeEncode').classList.toggle('active',m==='encode');document.getElementById('modeDecode').classList.toggle('active',m==='decode');document.getElementById('formatTabs').style.visibility=m==='encode'?'visible':'hidden';document.getElementById('inputText').placeholder=m==='encode'?'Type plain text to encode (e.g., Ye:oc koDex 2026!)...':'Paste ye:oc koDex (Braille or ASCII fallback) to decode...';document.getElementById('outputLabel').textContent=m==='encode'?'Encoded Output':'Decoded Plain Text';process();}
-function setFormat(f){fmt=f;document.getElementById('fmtBraille').classList.toggle('active',f==='braille');document.getElementById('fmtAscii').classList.toggle('active',f==='ascii');process();}
-function process(){const v=document.getElementById('inputText').value;if(mode==='encode'){let o='';for(const c of v)o+=ENC[c]?ENC[c][fmt==='braille'?'b':'a']:c;document.getElementById('outputText').value=o;}else{const t=v.match(/([⠁⠆⠇⡇⠿⠂⠒⠖⠶⠷][⁰¹²³⁴⁵⁶⁷⁸⁹]|[A-Ea-e][0-9]|[\s\S])/g)||[];let o='';for(const x of t)o+=DEC[x]||x;document.getElementById('outputText').value=o;}}
-function swapText(){const i=document.getElementById('inputText'),o=document.getElementById('outputText');if(!o.value)return;i.value=o.value;setMode(mode==='encode'?'decode':'encode');}
-function clearAll(){document.getElementById('inputText').value='';document.getElementById('outputText').value='';if(location.search)history.replaceState(null,'',location.pathname);}
-function cp(t,e){if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(t);else if(e){e.select();document.execCommand('copy');}}
-function flash(id,t,o){const b=document.getElementById(id);b.textContent=t;b.classList.add('done');setTimeout(()=>{b.textContent=o;b.classList.remove('done');},1500);}
-function copyOutput(){const o=document.getElementById('outputText');if(!o.value)return;cp(o.value,o);flash('copyBtn','Copied!','Copy');}
-function shareLink(){const c=mode==='encode'?document.getElementById('outputText').value:document.getElementById('inputText').value;if(!c)return;const u=location.origin+location.pathname+'?c='+encodeURIComponent(c);cp(u);flash('shareBtn','Link Copied!','🔗 Share');}
-function applyTheme(isLight){document.documentElement.classList.toggle('light',isLight);document.body.classList.toggle('light',isLight);document.getElementById('themeBtn').textContent=isLight?'🌙 Dark':'☀️ Light';}
-function toggleTheme(){const isLight=!document.body.classList.contains('light');localStorage.setItem('kodexTheme',isLight?'light':'dark');applyTheme(isLight);}
-(function init(){if(localStorage.getItem('kodexTheme')==='light')applyTheme(true);const p=new URLSearchParams(location.search).get('c');if(p){document.getElementById('inputText').value=p;setMode('decode');}})();
-</script>
-</body>
-</html>
+
+function setMode(m){
+  mode=m;
+  document.getElementById('modeEncode').classList.toggle('active',m==='encode');
+  document.getElementById('modeDecode').classList.toggle('active',m==='decode');
+  document.getElementById('formatTabs').style.visibility=m==='encode'?'visible':'hidden';
+  document.getElementById('inputText').placeholder=m==='encode'?'Type plain text to encode (e.g., Ye:oc koDex 2026!)...':'Paste ye:oc koDex (Braille or ASCII fallback) to decode...';
+  document.getElementById('outputLabel').textContent=m==='encode'?'Encoded Output':'Decoded Plain Text';
+  process();
+}
+
+function setFormat(f){
+  fmt=f;
+  document.getElementById('fmtBraille').classList.toggle('active',f==='braille');
+  document.getElementById('fmtAscii').classList.toggle('active',f==='ascii');
+  process();
+}
+
+function process(){
+  const v=document.getElementById('inputText').value;
+  if(mode==='encode'){
+    let o='';
+    for(const c of v)o+=ENC[c]?ENC[c][fmt==='braille'?'b':'a']:c;
+    document.getElementById('outputText').value=o;
+  }else{
+    const t=v.match(/([⠁⠆⠇⡇⠿⠂⠒⠖⠶⠷][⁰¹²³⁴⁵⁶⁷⁸⁹]|[A-Ea-e][0-9]|[\s\S])/g)||[];
+    let o='';
+    for(const x of t)o+=DEC[x]||x;
+    document.getElementById('outputText').value=o;
+  }
+}
+
+function swapText(){
+  const i=document.getElementById('inputText'),o=document.getElementById('outputText');
+  if(!o.value)return;
+  i.value=o.value;
+  setMode(mode==='encode'?'decode':'encode');
+}
+
+function clearAll(){
+  document.getElementById('inputText').value='';
+  document.getElementById('outputText').value='';
+  if(location.search)history.replaceState(null,'',location.pathname);
+}
+
+function cp(t,e){
+  if(navigator.clipboard&&isSecureContext){
+    navigator.clipboard.writeText(t);
+  }else{
+    const ta=e||document.createElement('textarea');
+    if(!e){ta.value=t;document.body.appendChild(ta);}
+    ta.select();
+    document.execCommand('copy');
+    if(!e)document.body.removeChild(ta);
+  }
+}
+
+function flash(id,t,o){
+  const b=document.getElementById(id);
+  b.textContent=t;
+  b.classList.add('done');
+  setTimeout(()=>{b.textContent=o;b.classList.remove('done');},1500);
+}
+
+function copyOutput(){
+  const o=document.getElementById('outputText');
+  if(!o.value)return;
+  cp(o.value,o);
+  flash('copyBtn','Copied!','Copy');
+}
+
+// 1. Shares a link containing your encoded text
+function shareLink(){
+  const c = mode === 'encode'
+    ? document.getElementById('outputText').value
+    : document.getElementById('inputText').value;
+  if(!c) return;
+  const u = location.origin + location.pathname + '?d=' + encodeURIComponent(c);
+  cp(u);
+  flash('shareBtn', 'Link Copied!', '🔗 Share');
+}
+
+function toggleTheme(){
+  const isLight=document.documentElement.classList.toggle('light');
+  document.body.classList.toggle('light',isLight);
+  document.getElementById('themeBtn').textContent=isLight?'🌙 Dark':'☀️ Light';
+  localStorage.setItem('theme',isLight?'light':'dark');
+}
+
+if(localStorage.getItem('theme')==='light'){
+  document.documentElement.classList.add('light');
+  document.body.classList.add('light');
+  document.getElementById('themeBtn').textContent='🌙 Dark';
+}
+
+// 2. When a friend opens your link: loads the cipher, shows the decoded result, and cleans the URL so refreshing gives a blank page
+const params = new URLSearchParams(location.search);
+const shared = params.get('d') || params.get('c');
+if(shared){
+  document.getElementById('inputText').value = shared;
+  setMode('decode');
+  history.replaceState(null, '', location.pathname);
+}
+</script></body></html>
+
