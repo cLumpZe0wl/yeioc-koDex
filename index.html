@@ -589,6 +589,27 @@ function installPWA(){
   }
 })();
 </script>
+<div id="tmpIcons" style="text-align:center;margin:14px 0">
+  <button onclick="dlIcon(192)">⬇ icon-192.png</button>
+  <button onclick="dlIcon(512)">⬇ icon-512.png</button>
+</div>
+<script>
+function dlIcon(s){const c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');x.fillStyle='#0d1117';x.fillRect(0,0,s,s);x.strokeStyle='#58a6ff';x.lineWidth=s*.04;x.beginPath();x.roundRect(s*.04,s*.04,s*.92,s*.92,s*.18);x.stroke();x.fillStyle='#58a6ff';x.font=`bold ${s*.23}px monospace`;x.textAlign='center';x.fillText('ye:oc',s/2,s*.53);x.fillStyle='#e6edf3';x.font=`${s*.12}px sans-serif`;x.fillText('koDex',s/2,s*.73);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`icon-${s}.png`;a.click();});}
+</script>
+<div id="tmpIcons" style="text-align:center;margin:14px 0">
+  <button onclick="dlIcon(192)">⬇ icon-192.png</button>
+  <button onclick="dlIcon(512)">⬇ icon-512.png</button>
+</div>
+<script>
+function dlIcon(s){const c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');x.fillStyle='#0d1117';x.fillRect(0,0,s,s);x.strokeStyle='#58a6ff';x.lineWidth=s*.04;x.beginPath();x.roundRect(s*.04,s*.04,s*.92,s*.92,s*.18);x.stroke();x.fillStyle='#58a6ff';x.font=`bold ${s*.23}px monospace`;x.textAlign='center';x.fillText('ye:oc',s/2,s*.53);x.fillStyle='#e6edf3';x.font=`${s*.12}px sans-serif`;x.fillText('koDex',s/2,s*.73);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`icon-${s}.png`;a.click();});}
+</script>
+<div id="tmpIcons" style="text-align:center;margin:14px 0">
+  <button onclick="dlIcon(192)">⬇ icon-192.png</button>
+  <button onclick="dlIcon(512)">⬇ icon-512.png</button>
+</div>
+<script>
+function dlIcon(s){const c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');x.fillStyle='#0d1117';x.fillRect(0,0,s,s);x.strokeStyle='#58a6ff';x.lineWidth=s*.04;x.beginPath();x.roundRect(s*.04,s*.04,s*.92,s*.92,s*.18);x.stroke();x.fillStyle='#58a6ff';x.font=`bold ${s*.23}px monospace`;x.textAlign='center';x.fillText('ye:oc',s/2,s*.53);x.fillStyle='#e6edf3';x.font=`${s*.12}px sans-serif`;x.fillText('koDex',s/2,s*.73);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`icon-${s}.png`;a.click();});}
+</script>
 </body>
 </html>
 
