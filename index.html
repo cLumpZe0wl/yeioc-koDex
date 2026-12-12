@@ -7,6 +7,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0d1117">
+<link rel="manifest" href="./manifest.json">
 <title>ye:oc koDex v2.5.2</title>
 <style>
 :root{color-scheme:dark;--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--btn:#21262d;--btn-txt:#0d1117;--ok:#3fb950}
@@ -551,20 +552,11 @@ function toggleTheme(){
 }
 
 function setupPWA(){
-  const iconSvg='<svg xmlns="'+'http://w3.org'+'" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0d1117"/><rect x="8" y="8" width="176" height="176" rx="34" fill="none" stroke="#58a6ff" stroke-width="8"/><text x="96" y="108" font-family="monospace" font-size="44" font-weight="bold" fill="#58a6ff" text-anchor="middle">ye:oc</text><text x="96" y="144" font-family="sans-serif" font-size="22" fill="#e6edf3" text-anchor="middle">koDex</text></svg>';
-  const iconUrl='data:image/svg+xml;base64,'+btoa(iconSvg);
-  const manifest={name:'ye:oc koDex',short_name:'ye:oc koDex',start_url:'./',display:'standalone',background_color:'#0d1117',theme_color:'#0d1117',icons:[{src:iconUrl,sizes:'192x192',type:'image/svg+xml'}]};
-  const link=document.createElement('link');
-  link.rel='manifest';
-  link.href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(manifest));
-  document.head.appendChild(link);
-
   if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
-    const swCode=`const C='yeioc-v252';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./']))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
-    const swBlob=new Blob([swCode],{type:'application/javascript'});
-    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
   }
 }
+
 
 window.addEventListener('beforeinstallprompt',e=>{
   e.preventDefault();deferredPrompt=e;
@@ -615,20 +607,6 @@ function installPWA(){
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
 
 
 
