@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ye:oc koDex v2.3.1 </title>
+<title>ye:oc koDex v2.3.3</title>
 <style>
 :root{color-scheme:dark;--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--btn:#21262d;--btn-txt:#0d1117;--ok:#3fb950}
 html.light,body.light{color-scheme:light;--bg:#ffffff;--card:#ffffff;--border:#d0d7de;--text:#1f2328;--muted:#656d76;--accent:#0969da;--btn:#f3f4f6;--btn-txt:#ffffff;--ok:#1a7f37}
@@ -36,51 +36,51 @@ footer{text-align:center;margin-top:20px;font-size:.8rem;color:var(--muted)}
 </head>
 <body>
 <div class="container">
-  <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
-  <header>
-    <h1>ye:oc koDex <span style="font-size:.9rem;color:var(--accent)">v2.3</span></h1>
-    <div class="subtitle">Case-Sensitive Position-First T9 & Dual-Braille Cipher</div>
-  </header>
-  <div class="card">
-    <div class="controls">
-      <div class="tabs">
-        <button id="modeEncode" class="active" onclick="setMode('encode')">Encode</button>
-        <button id="modeDecode" onclick="setMode('decode')">Decode</button>
-      </div>
-      <div class="tabs" id="formatTabs">
-        <button id="fmtBraille" class="active" onclick="setFormat('braille')">Official (Braille)</button>
-        <button id="fmtAscii" onclick="setFormat('ascii')">ASCII Fallback</button>
-      </div>
-    </div>
-    <textarea id="inputText" placeholder="Type plain text to encode (e.g., Ye:oc koDex 2026!)..." oninput="process()"></textarea>
-    <div class="output-header">
-      <span class="label" id="outputLabel">Encoded Output</span>
-      <div class="output-actions">
-        <button onclick="swapText()">⇅ Swap</button>
-        <button onclick="clearAll()">Clear</button>
-        <button id="shareBtn" onclick="shareLink()">🔗 Share</button>
-        <button id="copyBtn" onclick="copyOutput()">Copy</button>
-      </div>
-    </div>
-    <textarea id="outputText" readonly placeholder="Result appears here..."></textarea>
-  </div>
-  <details>
-    <summary>Master Reference Key (v2.3)</summary>
-    <table>
-      <tr><th>Key</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th></tr>
-      <tr><td><strong>2</strong></td><td>A ⠁² | a ⠂²</td><td>B ⠆² | b ⠒²</td><td>C ⠇² | c ⠖²</td><td>—</td><td>—</td></tr>
-      <tr><td><strong>3</strong></td><td>D ⠁³ | d ⠂³</td><td>E ⠆³ | e ⠒³</td><td>F ⠇³ | f ⠖³</td><td>—</td><td>—</td></tr>
-      <tr><td><strong>4</strong></td><td>G ⠁⁴ | g ⠂⁴</td><td>H ⠆⁴ | h ⠒⁴</td><td>I ⠇⁴ | i ⠖⁴</td><td>—</td><td>—</td></tr>
-      <tr><td><strong>5</strong></td><td>J ⠁⁵ | j ⠂⁵</td><td>K ⠆⁵ | k ⠒⁵</td><td>L ⠇⁵ | l ⠖⁵</td><td>—</td><td>—</td></tr>
-      <tr><td><strong>6</strong></td><td>M ⠁⁶ | m ⠂⁶</td><td>N ⠆⁶ | n ⠒⁶</td><td>O ⠇⁶ | o ⠖⁶</td><td>—</td><td>—</td></tr>
-      <tr><td><strong>7</strong></td><td>P ⠁⁷ | p ⠂⁷</td><td>Q ⠆⁷ | q ⠒⁷</td><td>R ⠇⁷ | r ⠖⁷</td><td>S ⡇⁷ | s ⠶⁷</td><td>—</td></tr>
-      <tr><td><strong>8</strong></td><td>T ⠁⁸ | t ⠂⁸</td><td>U ⠆⁸ | u ⠒⁸</td><td>V ⠇⁸ | v ⠖⁸</td><td>—</td><td>—</td></tr>
-      <tr><td><strong>9</strong></td><td>W ⠁⁹ | w ⠂⁹</td><td>X ⠆⁹ | x ⠒⁹</td><td>Y ⠇⁹ | y ⠖⁹</td><td>Z ⡇⁹ | z ⠶⁹</td><td>—</td></tr>
-      <tr><td><strong>1 (1–5)</strong></td><td>1 ⠂¹</td><td>2 ⠒¹</td><td>3 ⠖¹</td><td>4 ⠶¹</td><td>5 ⠷¹</td></tr>
-      <tr><td><strong>0 (6–0)</strong></td><td>6 ⠂⁰</td><td>7 ⠒⁰</td><td>8 ⠖⁰</td><td>9 ⠶⁰</td><td>0 ⠷⁰</td></tr>
-    </table>
-  </details>
-  <footer>Created by <strong>cLumpZe0wl</strong> &bull; Assisted by <strong>Google AI</strong> &bull; Est. Dec 11, 2026</footer>
+<button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+<header>
+<h1>ye:oc koDex <span style="font-size:.9rem;color:var(--accent)">v2.3</span></h1>
+<div class="subtitle">Case-Sensitive Position-First T9 & Dual-Braille Cipher</div>
+</header>
+<div class="card">
+<div class="controls">
+<div class="tabs">
+<button id="modeEncode" class="active" onclick="setMode('encode')">Encode</button>
+<button id="modeDecode" onclick="setMode('decode')">Decode</button>
+</div>
+<div class="tabs" id="formatTabs">
+<button id="fmtBraille" class="active" onclick="setFormat('braille')">Official (Braille)</button>
+<button id="fmtAscii" onclick="setFormat('ascii')">ASCII Fallback</button>
+</div>
+</div>
+<textarea id="inputText" placeholder="Type plain text to encode (e.g., Ye:oc koDex 2026!)..." oninput="process()"></textarea>
+<div class="output-header">
+<span class="label" id="outputLabel">Encoded Output</span>
+<div class="output-actions">
+<button onclick="swapText()">⇅ Swap</button>
+<button onclick="clearAll()">Clear</button>
+<button id="shareBtn" onclick="shareLink()">🔗 Share</button>
+<button id="copyBtn" onclick="copyOutput()">Copy</button>
+</div>
+</div>
+<textarea id="outputText" readonly placeholder="Result appears here..."></textarea>
+</div>
+<details>
+<summary>Master Reference Key (v2.3)</summary>
+<table>
+<tr><th>Key</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th></tr>
+<tr><td><strong>2</strong></td><td>A ⠁² | a ⠂²</td><td>B ⠆² | b ⠒²</td><td>C ⠇² | c ⠖²</td><td>—</td><td>—</td></tr>
+<tr><td><strong>3</strong></td><td>D ⠁³ | d ⠂³</td><td>E ⠆³ | e ⠒³</td><td>F ⠇³ | f ⠖³</td><td>—</td><td>—</td></tr>
+<tr><td><strong>4</strong></td><td>G ⠁⁴ | g ⠂⁴</td><td>H ⠆⁴ | h ⠒⁴</td><td>I ⠇⁴ | i ⠖⁴</td><td>—</td><td>—</td></tr>
+<tr><td><strong>5</strong></td><td>J ⠁⁵ | j ⠂⁵</td><td>K ⠆⁵ | k ⠒⁵</td><td>L ⠇⁵ | l ⠖⁵</td><td>—</td><td>—</td></tr>
+<tr><td><strong>6</strong></td><td>M ⠁⁶ | m ⠂⁶</td><td>N ⠆⁶ | n ⠒⁶</td><td>O ⠇⁶ | o ⠖⁶</td><td>—</td><td>—</td></tr>
+<tr><td><strong>7</strong></td><td>P ⠁⁷ | p ⠂⁷</td><td>Q ⠆⁷ | q ⠒⁷</td><td>R ⠇⁷ | r ⠖⁷</td><td>S ⡇⁷ | s ⠶⁷</td><td>—</td></tr>
+<tr><td><strong>8</strong></td><td>T ⠁⁸ | t ⠂⁸</td><td>U ⠆⁸ | u ⠒⁸</td><td>V ⠇⁸ | v ⠖⁸</td><td>—</td><td>—</td></tr>
+<tr><td><strong>9</strong></td><td>W ⠁⁹ | w ⠂⁹</td><td>X ⠆⁹ | x ⠒⁹</td><td>Y ⠇⁹ | y ⠖⁹</td><td>Z ⡇⁹ | z ⠶⁹</td><td>—</td></tr>
+<tr><td><strong>1 (1–5)</strong></td><td>1 ⠂¹</td><td>2 ⠒¹</td><td>3 ⠖¹</td><td>4 ⠶¹</td><td>5 ⠷¹</td></tr>
+<tr><td><strong>0 (6–0)</strong></td><td>6 ⠂⁰</td><td>7 ⠒⁰</td><td>8 ⠖⁰</td><td>9 ⠶⁰</td><td>0 ⠷⁰</td></tr>
+</table>
+</details>
+<footer>Created by <strong>cLumpZe0wl</strong> • Assisted by <strong>Google AI</strong> • Est. Dec 11, 2026</footer>
 </div>
 <script>
 const U=['⠁','⠆','⠇','⡇','⠿'],L=['⠂','⠒','⠖','⠶','⠷'],S={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
@@ -161,13 +161,14 @@ function copyOutput(){
   flash('copyBtn','Copied!','Copy');
 }
 
-// 1. Shares a link containing your encoded text
 function shareLink(){
-  const c = mode === 'encode'
-    ? document.getElementById('outputText').value
-    : document.getElementById('inputText').value;
-  if(!c) return;
-  const u = location.origin + location.pathname + '?d=' + encodeURIComponent(c);
+  const inputVal = document.getElementById('inputText').value;
+  if(!inputVal) return;
+  const p = new URLSearchParams();
+  p.set('m', mode);
+  if(mode === 'encode') p.set('f', fmt);
+  p.set('t', inputVal);
+  const u = location.origin + location.pathname + '?' + p.toString();
   cp(u);
   flash('shareBtn', 'Link Copied!', '🔗 Share');
 }
@@ -185,13 +186,15 @@ if(localStorage.getItem('theme')==='light'){
   document.getElementById('themeBtn').textContent='🌙 Dark';
 }
 
-// 2. When a friend opens your link: loads the cipher, shows the decoded result, and cleans the URL so refreshing gives a blank page
 const params = new URLSearchParams(location.search);
-const shared = params.get('d') || params.get('c');
-if(shared){
-  document.getElementById('inputText').value = shared;
+if(params.has('t')){
+  document.getElementById('inputText').value = params.get('t');
+  if(params.get('f') === 'ascii') setFormat('ascii');
+  setMode(params.get('m') === 'decode' ? 'decode' : 'encode');
+  history.replaceState(null, '', location.pathname);
+} else if(params.has('d') || params.has('c')){
+  document.getElementById('inputText').value = params.get('d') || params.get('c');
   setMode('decode');
   history.replaceState(null, '', location.pathname);
 }
 </script></body></html>
-
