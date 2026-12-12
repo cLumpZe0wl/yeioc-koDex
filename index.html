@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ye:oc koDex v2.4.0</title>
+<script src="https://cloudflare.com"></script>
 <style>
 :root{color-scheme:dark;--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--btn:#21262d;--btn-txt:#0d1117;--ok:#3fb950}
 html.light,body.light{color-scheme:light;--bg:#ffffff;--card:#ffffff;--border:#d0d7de;--text:#1f2328;--muted:#656d76;--accent:#0969da;--btn:#f3f4f6;--btn-txt:#ffffff;--ok:#1a7f37}
@@ -118,5 +119,11 @@ function flash(id,t,o){const b=document.getElementById(id);b.textContent=t;b.cla
 function copyOutput(){const o=document.getElementById('outputText');if(!o.value)return;cp(o.value,o);flash('copyBtn','Copied!','Copy');}
 function buildUrl(){const v=document.getElementById('inputText').value;if(!v)return location.origin+location.pathname;const p=new URLSearchParams();p.set('m',mode);if(mode==='encode')p.set('f',fmt);p.set('t',v);return location.origin+location.pathname+'?'+p.toString();}
 function shareLink(){if(!document.getElementById('inputText').value)return;cp(buildUrl());flash('shareBtn','Link Copied!','🔗 Share');}
-function showQR(){const base='https://'+'https://qrserver.com(buildUrl());document.getElementById('qrModal').classList.add('open');}
+function showQR(){const qr=qrcode(0,'M');qr.addData(buildUrl());qr.make();document.getElementById('qrImg').src=qr.createDataURL(6,0);document.getElementById('qrModal').classList.add('open');}
 function closeQR(){document.getElementById('qrModal').classList.remove('open');}
+function downloadQR(){const a=document.createElement('a');a.href=document.getElementById('qrImg').src;a.download='yeioc-koDex-qr.gif';a.click();flash('dlQrBtn','Saved!','⬇ Download');}
+function toggleTheme(){const isLight=document.documentElement.classList.toggle('light');document.body.classList.toggle('light',isLight);document.getElementById('themeBtn').textContent=isLight?'🌙 Dark':'☀️ Light';localStorage.setItem('theme',isLight?'light':'dark');}
+(function init(){if(localStorage.getItem('theme')==='light'){document.documentElement.classList.add('light');document.body.classList.add('light');document.getElementById('themeBtn').textContent='🌙 Dark';}const params=new URLSearchParams(window.location.search);const text=params.get('t');if(text!==null){document.getElementById('inputText').value=text;if(params.get('f')==='ascii')setFormat('ascii');setMode(params.get('m')==='decode'?'decode':'encode');window.history.replaceState(null,'',window.location.pathname);}})();
+</script>
+</body>
+</html>
