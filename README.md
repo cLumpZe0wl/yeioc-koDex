@@ -3,7 +3,7 @@
 
 **Case-Sensitive Position-First T9 & Dual-Braille Cipher**
 
-🔗 **Live App:** [https://github.io](https://github.io)
+🔗 **Live App:** [https://clumpze0wl.github.io/yeioc-koDex/](https://clumpze0wl.github.io/yeioc-koDex/)
 
 ---
 
@@ -35,14 +35,6 @@ Each character is mapped by its T9 keypad number (superscript) and its press pos
 | **9** | `W` ⠁⁹ \| `w` ⠂⁹ | `X` ⠆⁹ \| `x` ⠒⁹ | `Y` ⠇⁹ \| `y` ⠖⁹ | `Z` ⡇⁹ \| `z` ⠶⁹ | — |
 | **1 (1–5)** | `1` ⠂¹ | `2` ⠒¹ | `3` ⠖¹ | `4` ⠶¹ | `5` ⠷¹ |
 | **0 (6–0)** | `6` ⠂⁰ | `7` ⠒⁰ | `8` ⠖⁰ | `9` ⠶⁰ | `0` ⠷⁰ |
-
----
-
-## How to Add to Your Repository
-1. Open your **`yeioc-koDex`** repository on GitHub.
-2. Click **Add file** > **Create new file**.
-3. Name the file `README.md`.
-4. Paste this Markdown and click **Commit changes**.
 
 ---
 
